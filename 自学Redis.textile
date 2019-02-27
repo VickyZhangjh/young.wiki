@@ -1,0 +1,166 @@
+Redis
+
+网址：https://redis.io/
+
+一、Redis：REmote DIctionary Server，是一个key-value存储系统的数据库，数据结构服务器，
+Redis是key-value存储的，放在内存中，并在磁盘持久化的数据结构存储系统；
+持久化：
+五种数据类型：符串（String），哈希Hash（Map），列表（list），集合（sets）和有序集合（sorted sets）等类型，遵守BSD协议；
+
+二、Redis与其他key-value缓存产品有以下三个特点：
+1、Redis支持数据的持久化，可以将内存中的数据保存在磁盘中，重启的时候可以再次加载进行使用
+2、Redis不仅仅支持简单的key-value类型的数据，同时还提供list，set，zset，hash等数据结构存储
+3、Redis支持数据的备份，即master-slave模式的数据备份
+
+三、Redis优势
+1、性能极高-Redis能读的速度是110000次/s，写的速度是81000次/秒（100k+）；
+2、丰富的数据类型-Redis支持二进制案例的String，Lists，Hashes，Sets（无序）及Ordered Sets数据类型操作；
+3、原子-Redis的所有操作都是原子性的，意思就是要么成功执行要么失败完全不执行；单个操作是原子性的，多个操作也支持事务，通过MULT和EXEC指令包起来；
+4、丰富的特性-Redis还支持publish/subscrilbe，通知，key过期等等特性
+
+四、博客学习地址：http://www.runoob.com/redis/redis-commands.html
+                https://blog.csdn.net/liqingtx/article/details/60330555
+
+五、安装和开启redis
+5.1、cmd窗口，切换到redis安装路径，我放在D盘下的redis，连接redis服务器
+D：
+cd redis
+redis-server.exe
+
+5.2、对redis操作：redis-cli.exe -h 127.0.0.1 -p 6379 
+     redis-cli --raw
+
+5.3/关闭redis
+shutdown
+
+六、服务器指令等
+全局操作：
+1、查看所有的key
+keys * | keys(*)
+2、查看匹配前缀的keys
+keys “miao*”
+3、清空当前数据库的key
+flushdb
+清空所有数据库的所有key
+flushall
+4、随机取出一个key
+randomkey
+5、查看key的类型
+type key
+6、查看数据库中key的数量
+dbsize
+7、查看服务器信息
+info
+8、查看redis正在做什么
+monitor
+9、查看日志
+slowlog get
+slowlog get 10
+10、关闭redis
+shutdown
+11、获取连接到服务器的客户端连接列表
+client list
+12、获取redis服务器的各种信息和统计数值
+info
+13、数据备份：save，在redis安装目录中创建dump.rdb
+       获取redis目录：config
+ 14、创建redis备份文件：bgsave
+
+七、端口号：6379
+redis-benchmark：用于进行redis性能测试工具
+redis-server： redis的服务端
+redis-cli：redis客户端
+redis-sebtinel：用于集群管理
+redis-check-dump：用于修复出问题的dump.rdb用于出问题的dump.rdb文件
+redis-check-aof：用于修复问题的AOF文件
+
+八、基本的语法
+String类型
+1、设置键命令：SET runoobkey redis
+2、取出键命令：GET runoobkey
+3、删除键命令：DEL runoobkey，删除成功后输入（integer ）1，没有则返回（integer）0
+4、检查键是否存在的命令：exists runoobkey
+5、给键设置一个过期时间：expireat runoobkey 
+
+Hash类型
+是一个String类型的field和value的映射表，hash特别适合用于存储对象
+每个hash可以存储 232 - 1 键值对（40多亿）
+1、设置hash键值命令：hmset zjh name “” age “”
+2、取出hash键命令：hgetall zjh
+3、删除hash一个参数：hdel zjh age
+4、返回hash表中指定字段的值：hget zjh score 
+5、获取hash表中所有的域（field）：hkeys zjh2
+6、返回hash表所有域的值：hvals zjh2
+
+List列表类型
+是简单的字符串列表，按照插入顺序排序，可以添加一个元素到列表的头部（左边）或者尾部（右边），一个列表最多可以包含 232 - 1 个元素 (4294967295, 每个列表超过40亿个元素)
+1、从左边插入一个字符到列表中：lpush zjh3 redis
+2、从尾部插入一个字符到列表中：rpush zjh3 sql
+3、获取列表指定范围内的元素：lrange zjh3 0 10
+4、通过索引获取列表中的元素：lindex zjh3 0
+5、插入一个字符：linsert zjh3 before mongodb pd (在mongodb前面插入一个pd的值)
+6、删除列表中左边的一个字符：lpop zjh3 （每次从左边删除一个字符）
+7、删除列表中右边的一个字符：rpop zjh3
+
+Set类型
+set是String类型的无序集合，集合成员是唯一的，这就意味着集合中不能出现重复的数据
+集合是通过哈希表实现的，所以添加，删除，查找】
+集合中最大的成员数为 232 - 1 (4294967295, 每个集合可存储40多亿个成员)
+
+1、向集合添加一个或多个成员：sadd zjh4 jj1
+2、获取集合的成员数：scard zjh4
+3、返回集合中的所有成员：smembers zjh4
+4、判断是否成为集合中的成员：sismember zjh2
+5、移除集合中一个或多个成员：srem zjh4 jj1
+
+Zset有序集合类型
+1、向集合添加一个或多个成员：Zadd zjh5 1 jh1
+2、获取有序集合的成员：zcard zjh5
+3、返回有序集合中所有成员：zrange zjh5 0 10
+4、移除有序集合中指定成员：zrem zjh5 jh1
+5、返回有序集中，成员的分数值： zscore zjh5 jh1
+
+九、Redis  HyperLogLog
+用来做技术统计的算法：在输入元素的数量或者体积非常非常大时，计算技术所需的空间总是固定的，并且是很小的，在redis里面 每个hyperloglog键只需要花费12kb内存；根据输入元素来计算基数，而不会存储输入元素本身
+1、添加指定元素到hyperloglog：pfadd zjh6 "redis"
+2、返回给定hyperloglog的技术估算值：pfcount zjh6
+
+十、Redis发布和订阅
+1、一种消息通信模式，发送者pub发送消息，订阅者sub接受消息
+
+数据库事务：
+事务是一组原子操作单元，从数据库角度说木九十一组SQL指令
+事务提供了一种机制，可用来将一些列数据库更改归入一个逻辑操作，更改数据库后，所做的更改可以作为一个单元进行提交或取消，事务科确保遵循原子性，一致性，隔离性和持续性，一个逻辑单元必须有ACID属性，原子性，一致性，隔离性，持久性
+事务是为了解决数据安全操作提出的，事务控制实际上就是控制数据安全的访问
+
+十一、redis安全
+1、查看是否设置了密码验证：config get requirepass 
+2、设置密码：config set requirepass “zjh”
+3、查看密码：config get requirepass
+4、客户端连接redis服务需要密码验证：auth “zjh”（密码）
+
+
+十二、关于redis的总结
+
+1、redis淘汰机制怎么优化？定时删除和惰性删除
+在一定时间内删除操作频率较低的key删掉，但是是随机抽取的；
+惰性是指 当已知数据知道是过期了同时也会删掉该条数据；
+
+2、redis作为内存存储数据库（是直接写进内存的），一般不会做头部和尾部存储的，只会作为过渡；
+
+3、login等 user信息 作为list类型存储在redis服务器中，实时动态的数据且操作比较频繁的一般写在redis中，
+   排行榜或者统计类count 因为数据是实时动态的 因此可以放在redis中；（比如线索动态需要实时更新操作的是存放在redis中）
+
+4、list存储的一般是规则的稳定性的数据
+   hash 一般存储无序 不规则的数据 比如爬来的数据存储在mysql里面，数据格式存为hash，存储为json格式
+
+5、销时利的数据流
+爬来的数据hash格式存储在mysql中，通过kafka传递，数据组api一般存储在redis数据库中也是通过kafka传递，清洗后数据存储在mongoDB里面
+
+
+
+
+
+
+
+
