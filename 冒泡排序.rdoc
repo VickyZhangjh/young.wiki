@@ -3,7 +3,9 @@
 冒泡排序：
 
 # -*- coding: utf-8 -*-
+
 # @Author  : Jiahui.Zhang
+
 #冒泡排序的第一种方案
 
 
@@ -30,7 +32,9 @@ print(source)
 
 
 # -*- coding: utf-8 -*-
+
 # @Author  : Jiahui.Zhang
+
 #冒泡排序的第二种方法
 
 import random
