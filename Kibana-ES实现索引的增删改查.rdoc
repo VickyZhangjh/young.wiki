@@ -1,0 +1,101 @@
+1、创建一个索引
+
+PUT school
+{
+  "settings":{
+    "number_of_shards": 3,   
+    "number_of_replicas": 1 
+  },
+  "mappings":{
+    "student":{
+      "properties":{
+        "name":{
+          "type":"text"
+        },
+        "address":{
+          "type":"keyword"
+        },
+        "age":{
+          "type":"integer"
+        },
+        "date":{
+          "type":"date",
+          "format":"yyyy-MM-dd HH:mm:ss|| yyy-MM-dd||epoch_millis"
+        }
+      }
+    }
+  }
+}
+
+2、向数据库插一条记录
+
+PUT /school/student/1
+
+{
+  "name":"杨旭",
+  "address":"山东烟台",
+  "age":22,
+  "date":"1995-04-12"
+}
+
+系统指定ID的插入方式
+
+POST /school/student/
+
+{
+  "name":"张小花",
+  "address":"山东烟台",
+  "age":24,
+  "date":"1996-07-24"
+}
+
+3、查询
+
+GET /school/student/1
+
+GET /school/student/1？_source
+
+查询name和address数据
+
+GET /school/student/1？_source=name,address
+
+查询当前索引的所有数据
+GET /school/_search
+{
+   "query":{
+       "match_all":{
+    }
+  }
+}
+
+模糊查询
+
+GET /school/_search
+{
+  "query": {
+    "match": {
+      "name": "海"
+    }
+  }
+}
+
+4、索引的更新操作（put创建基础上覆盖修改）
+
+PUT /school/student/1
+{
+  "name":"杨旭",
+  "address":"山东济宁",
+  "age":25,
+  "date":"1995-04-12"
+}
+
+5、索引的删除（3种）
+
+5.1、删除整个index索引 DELETE school
+
+5.2、删除一个表 DELETE school/student
+
+5.3、删除一条记录 DELETE /school/student/1/
+
+
+
